@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cardápio Digital</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body class="client-body">
+
+  <div class="topbar">
+    Explore o cardápio e escolha seus pratos favoritos
+  </div>
+
+  <header class="site-header">
+    <div class="header-inner menu-header">
+      <div class="header-center only-center">
+        <div class="logo-text">
+          <div class="logo-mid">CARDÁPIO DIGITAL</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="menu-page">
+    <section class="hero-banner">
+      <div class="hero-banner__content">
+        <p class="hero-kicker">Explore o cardápio</p>
+        <h1>Escolha seus pratos favoritos</h1>
+        <p>
+          Navegue pelo cardápio, selecione os itens e monte seu pedido com praticidade.
+        </p>
+      </div>
+    </section>
+
+    <section class="menu-filters-wrap">
+      <div class="menu-filters">
+        <button class="menu-filter is-active" data-filter="todos" type="button">Todos</button>
+        <button class="menu-filter" data-filter="cafe" type="button">Café da manhã</button>
+        <button class="menu-filter" data-filter="almoco" type="button">Almoço</button>
+        <button class="menu-filter" data-filter="bebida" type="button">Bebidas</button>
+      </div>
+    </section>
+
+    <section class="menu-section" data-section="cafe">
+      <div class="section-heading">
+        <h2>Café da manhã</h2>
+        <p>Opções leves e saborosas para começar bem o seu dia.</p>
+      </div>
+      <div id="cafeList" class="products-grid menu-grid"></div>
+    </section>
+
+    <section class="menu-section" data-section="almoco">
+      <div class="section-heading">
+        <h2>Almoço</h2>
+        <p>Pratos principais com opções de acompanhamentos à sua escolha.</p>
+      </div>
+      <div id="almocoList" class="products-grid menu-grid"></div>
+    </section>
+
+    <section class="menu-section" data-section="bebida">
+      <div class="section-heading">
+        <h2>Bebidas</h2>
+        <p>Selecione sua bebida e informe no pedido se ela acompanha o café da manhã ou o almoço.</p>
+      </div>
+      <div id="bebidaList" class="products-grid menu-grid"></div>
+    </section>
+  </main>
+
+  <button id="floatingCartBtn" class="floating-cart">
+    <span>Ver carrinho</span>
+    <strong id="floatingCount">0 itens</strong>
+  </button>
+
+  <div id="cartOverlay" class="cart-overlay hidden"></div>
+
+  <aside id="cartDrawer" class="cart-drawer" aria-hidden="true">
+    <div class="cart-drawer__head">
+      <h2 class="cart-drawer__title">Seu pedido</h2>
+      <button id="closeCartBtn" class="cart-drawer__close" aria-label="Fechar">×</button>
+    </div>
+
+    <div class="cart-drawer__scroll">
+      <div class="cart-drawer__body">
+        <div id="drawerEmpty" class="empty-state-cart">
+          <h3>Seu carrinho está vazio</h3>
+          <p>Escolha seus pratos no cardápio para iniciar seu pedido.</p>
+        </div>
+
+        <div id="drawerContent" hidden>
+          <div class="cart-customer-box">
+            <div class="field-group">
+              <label for="customerName">Seu nome</label>
+              <input type="text" id="customerName" placeholder="Digite seu nome" />
+            </div>
+          </div>
+
+          <div id="cartItems" class="cart-list"></div>
+
+          <div id="cartObsBox" class="cart-note-box">
+            <label for="obsPedido">Observação do pedido</label>
+            <textarea id="obsPedido" rows="3" placeholder="Ex.: sem cebola, café sem açúcar"></textarea>
+          </div>
+
+          <div class="cart-actions-top">
+            <button id="clearCartBtn" class="btn-secondary danger-soft">Remover tudo</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="cartFooter" class="cart-drawer__footer" hidden>
+      <button id="finishOrderBtn" class="btn-primary full-btn">Enviar pedido no WhatsApp</button>
+    </div>
+  </aside>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <div class="site-footer__brand">
+        <p class="site-footer__eyebrow">Restaurante</p>
+        <h3 class="site-footer__title">Cardápio Digital</h3>
+        <p class="site-footer__text">
+          Explore nosso cardápio e escolha seus pratos favoritos para aproveitar uma refeição deliciosa.
+        </p>
+      </div>
+
+      <div class="site-footer__center">
+        <div class="site-footer__divider"></div>
+        <p class="site-footer__copy">
+          © 2026 Cardápio Digital. Todos os direitos reservados.
+        </p>
+      </div>
+
+      <div class="site-footer__actions">
+        <p class="site-footer__label">Área restrita</p>
+        <button id="adminShortcut" class="footer-admin-btn">Admin</button>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="app.js"></script>
+</body>
+
+</html>
